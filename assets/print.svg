@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle r="1.55" cx="3" cy="3" fill="#123fed"/>
+    </pattern>
+    <mask id="paper">
+      <rect width="400" height="400" fill="white"/>
+      <path fill="black" d="M113 127 Q102 64 145 33 Q184 1 223 11 Q265 18 272 60 Q300 74 288 129 Q305 124 290 162 L277 177 Q274 212 251 230 L253 260 L384 327 V400 H15 V320 L150 254 L154 220 Q136 201 130 174 Q105 167 113 127Z"/>
+    </mask>
+  </defs>
+  <g mask="url(#paper)">
+    <circle cx="191" cy="187" r="156" fill="#73e2ff"/>
+    <circle cx="179" cy="197" r="155" fill="url(#dots)"/>
+    <path d="M110 304L350 181V291L258 332Z" fill="#2148ef"/>
+  </g>
+</svg>

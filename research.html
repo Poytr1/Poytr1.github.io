@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research — Pengcheng Xu</title>
+  <meta name="description" content="Explore 264 public runs comparing grep and language servers for coding agents, plus Pengcheng Xu’s preprint and open questions.">
+  <link rel="canonical" href="https://poytr1.github.io/research.html">
+  <meta property="og:title" content="Research — Pengcheng Xu">
+  <meta property="og:description" content="Explore 264 public runs comparing grep and language servers for coding agents, plus Pengcheng Xu’s preprint and open questions.">
+  <meta property="og:url" content="https://poytr1.github.io/research.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/initial.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html" aria-label="Pengcheng Xu, home"><img src="assets/signature.svg" width="82" height="52" alt="PC"></a>
+    <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="articles.html">Writing</a>
+        <a href="about.html">About</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="page-title">
+      <h1>Research<em>.</em></h1>
+      <p>How do coding agents find the right code, and what does that search cost?</p>
+    </div>
+    <section id="experiment" aria-labelledby="experiment-title">
+      <div class="rule">
+        <h2 id="experiment-title">LSP vs. grep</h2>
+        <small>264 runs · File localization and caller search</small>
+      </div>
+      <div class="lab" hidden>
+        <div class="controls">
+          <label>Task &amp; repository
+            <select id="scenario">
+              <option>Locate files · requests</option>
+              <option>Find callers · requests</option>
+              <option>Find callers · remeda</option>
+              <option>Find callers · hono</option>
+            </select>
+          </label>
+          <label>Claude model<select id="model"></select></label>
+          <p id="scope"></p>
+        </div>
+        <div class="comparison" aria-live="polite" aria-atomic="true">
+          <div class="verdict"><b></b><span></span></div>
+          <p class="units"></p>
+          <div class="meter"><span>grep</span><div><i></i></div><b></b></div>
+          <div class="meter"><span>LSP</span><div><i></i></div><b></b></div>
+          <p class="quality"></p>
+        </div>
+      </div>
+      <p class="method" id="method">The preprint describes five tool configurations. Here I compare two of them, text search (grep) and the Language Server Protocol (LSP). For file localization, I count tokens only on successful runs. For caller searches, I include every run and report mean F1, which balances precision and recall. Higher F1 is better.</p>
+      <details class="dataset" open>
+        <summary>All eight comparisons and raw data</summary>
+        <p>Each tool ran three times per task. The localization set has six issues per model. Haiku missed one different issue with each tool. Caller searches cover five targets per repository, except hono with six. Token changes use unrounded means relative to grep. The samples are small and the results depend on the harness.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Comparison data">
+        <table>
+          <caption>Mean tokens and quality by tool. Quality shows successes / attempts for localization and mean F1 for callers.</caption>
+          <thead><tr><th>Task</th><th>Repo</th><th>Claude</th><th>grep tokens</th><th>LSP tokens</th><th>Change</th><th>grep quality</th><th>LSP quality</th><th>Runs</th></tr></thead>
+          <tbody>
+          <tr data-n="18"><th scope="row">Locate files</th><td>requests</td><td>Sonnet 4.6</td><td>606</td><td>1,319</td><td>+118%</td><td>18/18</td><td>18/18</td><td><a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/blob/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study/harness/runs/sweep_sonnet.jsonl">JSONL</a></td></tr>
+          <tr data-n="18"><th scope="row">Locate files</th><td>requests</td><td>Opus 4.8</td><td>920</td><td>971</td><td>+6%</td><td>18/18</td><td>18/18</td><td><a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/blob/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study/harness/runs/v1_all_arms.jsonl">JSONL</a></td></tr>
+          <tr data-n="18"><th scope="row">Locate files</th><td>requests</td><td>Haiku 4.5</td><td>11,911</td><td>8,799</td><td>-26%</td><td>17/18</td><td>17/18</td><td><a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/blob/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study/harness/runs/sweep_haiku.jsonl">JSONL</a></td></tr>
+          <tr data-n="15"><th scope="row">Find callers</th><td>requests</td><td>Sonnet 4.6</td><td>1,673</td><td>1,880</td><td>+12%</td><td>0.706</td><td>0.789</td><td><a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/blob/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study/harness/runs/ref_sonnet.jsonl">JSONL</a></td></tr>
+          <tr data-n="15"><th scope="row">Find callers</th><td>requests</td><td>Opus 4.8</td><td>1,136</td><td>1,347</td><td>+19%</td><td>0.706</td><td>0.778</td><td><a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/blob/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study/harness/runs/ref_opus.jsonl">JSONL</a></td></tr>
+          <tr data-n="15"><th scope="row">Find callers</th><td>requests</td><td>Haiku 4.5</td><td>8,208</td><td>7,673</td><td>-7%</td><td>0.706</td><td>0.719</td><td><a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/blob/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study/harness/runs/ref_haiku.jsonl">JSONL</a></td></tr>
+          <tr data-n="15"><th scope="row">Find callers</th><td>remeda</td><td>Opus 4.8</td><td>1,371</td><td>1,592</td><td>+16%</td><td>0.774</td><td>0.774</td><td><a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/blob/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study/harness/runs/ref_ts_opus.jsonl">JSONL</a></td></tr>
+          <tr data-n="18"><th scope="row">Find callers</th><td>hono</td><td>Opus 4.8</td><td>2,188</td><td>1,934</td><td>-12%</td><td>0.451</td><td>0.697</td><td><a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/blob/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study/harness/runs/ref_ts_hono_opus.jsonl">JSONL</a></td></tr>
+        </tbody>
+        </table>
+        </div>
+      </details>
+    </section>
+    <section class="paper" id="publication">
+      <img src="assets/study.svg" width="170" height="170" alt="">
+      <div>
+        <small>Publication · 2026 preprint</small>
+        <h2 id="study">Does a Language Server Save Tokens for Coding Agents?</h2>
+        <p>A Measurement Methodology and Preliminary Study · Pengcheng Xu</p>
+        <div class="links" id="resources">
+          <a href="https://arxiv.org/abs/2608.13568">arXiv</a>
+          <a href="https://arxiv.org/pdf/2608.13568">PDF</a>
+          <a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/tree/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study">Study snapshot</a>
+          <a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study">Code &amp; data</a>
+        </div>
+      </div>
+    </section>
+    <section class="section findings" id="results">
+      <h2>Findings from the preprint</h2>
+      <p>On the same six issues in <code>requests</code>, switching from grep to LSP raised mean token use per successful run by 118% for Sonnet and 6% for Opus. For Haiku, it fell by 26%. When a language server returns only a location, the agent may need another tool call to read the matching line. The preprint also examines what agents choose when both tools are available and how they handle edits across files.</p>
+      <dl class="stats">
+            <div>
+              <dt>+6% to +118%</dt>
+              <dd>extra tokens with LSP on Opus and Sonnet for file localization</dd>
+            </div>
+            <div>
+              <dt>0–6%</dt>
+              <dd>
+                how often models chose semantic tools over grep when localizing
+              </dd>
+            </div>
+            <div>
+              <dt>3 in 4</dt>
+              <dd>
+                multi-file renames the location-only LSP failed in the arXiv abstract’s edit test
+              </dd>
+            </div>
+          </dl>
+      <p class="links"><a href="articles.html#grep-beats-lsp">Read the engineering story</a></p>
+    </section>
+    <section class="section" id="questions" aria-labelledby="questions-label">
+        <h2 class="label" id="questions-label">Open questions</h2>
+        <ul class="questions">
+          <li>
+            <span class="meta">Agent systems &amp; orchestration</span>
+            How should a team and many agents share one conversation?
+            <a href="projects.html#agentconnect">AgentConnect</a>
+          </li>
+          <li>
+            <span class="meta">Inference cost &amp; latency</span>
+            Can an agent’s execution traces be compiled into zero-token
+            scripts?
+            <a href="projects.html#agentjit">AgentJIT</a>
+          </li>
+          <li>
+            <span class="meta">Program intelligence</span>
+            When does semantic code intelligence actually pay for itself?
+            <a href="#experiment">The LSP study</a>
+          </li>
+          <li>
+            <span class="meta">Compilers, IR/DAG &amp; codegen</span>
+            What is the right intermediate representation for a streaming
+            pipeline?
+            <a href="about.html#eventstreams">Eventstreams V3</a>
+          </li>
+          <li>
+            <span class="meta">Developer tooling</span>
+            Can release notes be derived from repository deltas instead of
+            written by hand?
+            <a href="projects.html#changelogue">Changelogue</a>
+          </li>
+          <li>
+            <span class="meta">Runtime sandboxing</span>
+            How do you isolate untrusted, multi-tenant workloads without paying
+            for it in latency?
+          </li>
+        </ul>
+      </section>
+  </main>
+  <footer>
+    <span>Pengcheng Xu · Shanghai, China</span>
+    <nav aria-label="Footer">
+      <a href="mailto:pooytr1@gmail.com">Email</a>
+      <a href="https://github.com/Poytr1">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </footer>
+</body>
+</html>

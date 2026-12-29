@@ -1,111 +1,106 @@
-// The map on the home page. The diagram itself is plain SVG in index.html and
-// works without this file (each node is a link); the script only adds hover
-// notes and the travelling "events". Nothing else on the site needs JavaScript.
-(() => {
-  const svg = document.getElementById("map");
-  if (!svg) return;
+// Keep the original fragment URLs useful even when their topics are filtered out.
+const filters = document.querySelector('#map-note');
+const entries = [...document.querySelectorAll('[data-topic]')];
+const projects = [...document.querySelectorAll('.panels article')];
+const choices = [...document.querySelectorAll('.showcase nav a')];
 
-  const NS = "http://www.w3.org/2000/svg";
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const note = document.getElementById("map-note");
-  const hint = note.innerHTML;
-  const pulseLayer = svg.querySelector("#map-pulses");
-
-  const nodes = new Map(
-    [...svg.querySelectorAll(".node")].map((g) => [g.dataset.id, g]),
-  );
-  const edges = [...svg.querySelectorAll(".edge")].map((path) => ({
-    path,
-    from: path.dataset.from,
-    to: path.dataset.to,
-    length: path.getTotalLength(),
-  }));
-
-  // Everything reachable from a node, following the arrows.
-  const downstream = (id) => {
-    const seenNodes = new Set([id]);
-    const seenEdges = new Set();
-    const queue = [id];
-    while (queue.length) {
-      const current = queue.shift();
-      for (const edge of edges) {
-        if (edge.from !== current) continue;
-        seenEdges.add(edge);
-        if (!seenNodes.has(edge.to)) {
-          seenNodes.add(edge.to);
-          queue.push(edge.to);
-        }
-      }
-    }
-    return [seenNodes, seenEdges];
-  };
-
-  const highlight = (id) => {
-    const [litNodes, litEdges] = id ? downstream(id) : [new Set(), new Set()];
-    nodes.forEach((g, key) => g.classList.toggle("lit", litNodes.has(key)));
-    edges.forEach((e) => e.path.classList.toggle("lit", litEdges.has(e)));
-    if (id) note.textContent = nodes.get(id).dataset.note;
-    else note.innerHTML = hint;
-  };
-
-  // An event leaves a node along every outgoing edge, then carries on.
-  const pulses = [];
-  const send = (id, hops = 0) => {
-    if (still || hops > 6 || pulses.length > 40) return;
-    for (const edge of edges) {
-      if (edge.from !== id) continue;
-      const dot = document.createElementNS(NS, "circle");
-      const start = edge.path.getPointAtLength(0);
-      dot.setAttribute("class", "pulse");
-      dot.setAttribute("r", 4.2);
-      dot.setAttribute("cx", start.x);
-      dot.setAttribute("cy", start.y);
-      pulseLayer.appendChild(dot);
-      pulses.push({ edge, dot, hops, t: 0 });
-    }
-  };
-
-  let last = performance.now();
-  const frame = (now) => {
-    const dt = Math.min(now - last, 50);
-    last = now;
-    for (let i = pulses.length - 1; i >= 0; i--) {
-      const p = pulses[i];
-      p.t += (dt * 0.19) / p.edge.length; // ~190 SVG units per second
-      if (p.t >= 1) {
-        p.dot.remove();
-        pulses.splice(i, 1);
-        send(p.edge.to, p.hops + 1);
-        continue;
-      }
-      const at = p.edge.path.getPointAtLength(p.t * p.edge.length);
-      p.dot.setAttribute("cx", at.x);
-      p.dot.setAttribute("cy", at.y);
-    }
-    requestAnimationFrame(frame);
-  };
-
-  // Nodes are plain links to the matching work, so clicking needs no script.
-  // Hovering or focusing one lights its downstream path and sends an event.
-  nodes.forEach((g, id) => {
-    const enter = () => {
-      highlight(id);
-      send(id);
-    };
-    g.addEventListener("pointerenter", enter);
-    g.addEventListener("pointerleave", () => highlight(null));
-    g.addEventListener("focus", enter);
-    g.addEventListener("blur", () => highlight(null));
-  });
-
-  if (!still) {
-    requestAnimationFrame(frame);
-    const sources = ["intent", "code", "events"];
-    let turn = 0;
-    const drip = () => {
-      if (!document.hidden) send(sources[turn++ % sources.length]);
-    };
-    setTimeout(drip, 700);
-    setInterval(drip, 2800);
+function filterBy(topic) {
+  filters.value = topic;
+  for (const entry of entries) {
+    entry.hidden = Boolean(topic) && entry.dataset.topic !== topic;
   }
-})();
+}
+
+if (filters) {
+  filters.hidden = false;
+  filters.addEventListener('change', () => filterBy(filters.value));
+  filterBy(filters.value);
+}
+
+function displayProject(selected) {
+  projects.forEach((item, i) => {
+    item.hidden = item !== selected;
+    if (item === selected) choices[i].setAttribute('aria-current', 'true');
+    else choices[i].removeAttribute('aria-current');
+  });
+}
+
+function followFragment() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.parentElement?.classList.contains("legacy")) {
+    const url = new URL(target.parentElement.querySelector("a").href);
+    url.hash = target.id;
+    location.replace(url.href);
+    return;
+  }
+  const entry = target?.closest('details');
+  if (entry) {
+    if (entry.hidden) filterBy('');
+    entry.open = true;
+    entry.scrollIntoView({block: 'start'});
+  }
+  if (projects.length) displayProject(projects.includes(target) ? target : projects[0]);
+}
+
+choices.forEach((link, i) => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    displayProject(projects[i]);
+  });
+});
+window.addEventListener('hashchange', followFragment);
+window.addEventListener('popstate', followFragment);
+if (filters) {
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) followFragment();
+  });
+}
+followFragment();
+
+// Render directly from the accessible static table so the two views stay in sync.
+const lab = document.querySelector('.lab');
+if (lab) {
+  const scenario = lab.querySelector('#scenario');
+  const model = lab.querySelector('#model');
+  const records = [...document.querySelectorAll('.dataset tbody tr')].map(row => {
+    const [task, repo, name, grep, lsp, delta, scoreA, scoreB] =
+      [...row.cells].map(cell => cell.textContent);
+    return {key: task + ' · ' + repo, name, repo, grep, lsp, delta, scoreA, scoreB,
+      locate: task === 'Locate files', runs: row.dataset.n};
+  });
+  function render() {
+    const row = records.find(r => r.key === scenario.value && r.name === model.value);
+    const {locate, grep, lsp, delta, scoreA, scoreB, repo, runs} = row;
+    const language = repo === 'requests' ? 'Python' : 'TypeScript';
+    const task = locate ? 'Identify files to change when the issue names a symbol.' :
+      'List every call site of a given function.';
+    const limit = language === 'TypeScript' ? ' Only Opus was tested here.' : '';
+    lab.querySelector('#scope').textContent = task + ' ' + language + ' · ' + runs + ' runs per tool.' + limit;
+    lab.querySelector('.verdict b').textContent = delta.replace('-', '−');
+    lab.querySelector('.verdict span').textContent = 'tokens with LSP vs. grep';
+    lab.querySelector('.units').textContent = locate ? 'Mean tokens per successful run' : 'Mean tokens per run';
+    const values = [grep,lsp].map(value => Number(value.replaceAll(',', '')));
+    lab.querySelectorAll('.meter').forEach((meter,i) => {
+      meter.querySelector('i').style.width = 100 * values[i] / Math.max(...values) + '%';
+      meter.querySelector('b').textContent = [grep,lsp][i];
+    });
+    lab.querySelector('.quality').textContent =
+      (locate ? 'Successful runs' : 'Mean F1') + '  ·  grep ' + scoreA + '  ·  LSP ' + scoreB;
+  }
+  function changeTask() {
+    const previous = model.value;
+    const options = records.filter(r => r.key === scenario.value);
+    model.replaceChildren(...options.map(r => new Option(r.name,r.name)));
+    if (options.some(r => r.name === previous)) model.value = previous;
+    model.disabled = options.length === 1;
+    render();
+  }
+  scenario.addEventListener('change', changeTask);
+  model.addEventListener('change', render);
+  changeTask();
+  lab.hidden = false;
+  document.querySelector('.dataset').open = false;
+}

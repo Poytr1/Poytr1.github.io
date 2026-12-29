@@ -1,104 +1,77 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Writing — Pengcheng Xu</title>
-    <meta
-      name="description"
-      content="Research and writing by Pengcheng Xu on agents, compilers, and systems."
-    />
-    <meta name="theme-color" content="#f4efe3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-
-    <header class="site-header" id="top">
-      <div class="wrap">
-        <a class="mark" href="index.html" aria-label="Pengcheng Xu, home"
-          >PX<span>.</span></a
-        >
-        <nav class="site-nav" aria-label="Primary">
-          <a href="index.html">Home</a>
-          <a href="projects.html">Projects</a>
-          <a href="articles.html" aria-current="page">Writing</a>
-        </nav>
-        <a class="contact" href="mailto:pooytr1@gmail.com"
-          >Let’s talk <span aria-hidden="true">↗</span></a
-        >
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing — Pengcheng Xu</title>
+  <meta name="description" content="Blog posts and engineering essays by Pengcheng Xu on building tools for coding agents.">
+  <link rel="canonical" href="https://poytr1.github.io/articles.html">
+  <meta property="og:title" content="Writing — Pengcheng Xu">
+  <meta property="og:description" content="Blog posts and engineering essays by Pengcheng Xu on building tools for coding agents.">
+  <meta property="og:url" content="https://poytr1.github.io/articles.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/initial.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html" aria-label="Pengcheng Xu, home"><img src="assets/signature.svg" width="82" height="52" alt="PC"></a>
+    <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="research.html">Research</a>
+        <a href="articles.html" aria-current="page">Writing</a>
+        <a href="about.html">About</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="page-title">
+      <h1>Writing<em>.</em></h1>
+      <p>I write about building AI tools and the questions they raise about how teams work and how people learn.</p>
+    </div>
+    <article class="post" id="grep-beats-lsp">
+      <div>
+        <small><time datetime="2026-08-12">12 August 2026</time> · <span>AgentConnect Blog</span> · <span>9 min read</span></small>
+        <h2><a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/">Grep beats LSP? Why coding agents ignore your fancier tools</a></h2>
+        <p>I expected coding agents to prefer a language server. They kept reaching for grep. The clue was in what came back from each tool. Grep showed the matching line, while my language server told the agent where to look next.</p>
+        <div class="links">
+          <a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/">Read on AgentConnect</a>
+        </div>
       </div>
-    </header>
-
-    <main id="main" class="wrap">
-      <header class="page-head">
-        <h1>Writing<em>.</em></h1>
-        <p>Research and writing on agents, compilers, and systems.</p>
-      </header>
-
-      <section class="section" aria-label="Articles and research">
-        <ul class="rows">
-          <li>
-            <span class="meta">2026 · Article &amp; arXiv preprint</span>
-            <div>
-              <h3>
-                <a href="https://arxiv.org/abs/2608.13568"
-                  >Does a Language Server Save Tokens for Coding Agents? A
-                  Measurement Methodology and Preliminary Study</a
-                >
-              </h3>
-              <p class="role">Pengcheng Xu</p>
-              <p>
-                Does semantic code retrieval actually reduce an agent’s token
-                budget? This preliminary study compares LSP with lexical search
-                using tokens-to-success at equal task success. The findings
-                suggest that LSP does not consistently save tokens: its value
-                depends on the task, model capability, and lexical noise.
-              </p>
-              <p>
-                The same study is discussed on the AgentConnect blog in
-                <a
-                  href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/"
-                  ><em
-                    >Grep beats LSP? Why coding agents ignore your fancier
-                    tools</em
-                  ></a
-                >.
-              </p>
-              <p class="links">
-                <a
-                  href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/"
-                  >Read the article ↗</a
-                >
-                <a href="https://arxiv.org/abs/2608.13568">Read on arXiv ↗</a>
-                <a href="https://arxiv.org/pdf/2608.13568">PDF ↗</a>
-                <a
-                  href="https://github.com/agentconnect-md/lsp-vs-grep-token-study"
-                  >Code &amp; data ↗</a
-                >
-              </p>
-            </div>
-            <span class="tag">research</span>
-          </li>
-        </ul>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <span>Pengcheng Xu · Engineer &amp; researcher · Shanghai, China</span>
-        <nav aria-label="Footer">
-          <a href="mailto:pooytr1@gmail.com">Email</a>
-          <a href="https://github.com/Poytr1">GitHub</a>
-          <a href="#top">Back to top ↑</a>
-        </nav>
-      </div>
-    </footer>
-  </body>
+      <svg class="search-art" viewBox="0 0 310 250" fill="none" stroke="currentColor" aria-hidden="true">
+        <defs>
+          <pattern id="ruling" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <path d="M0 0V5" stroke-width="1.6"/>
+          </pattern>
+        </defs>
+        <g transform="rotate(-7 155 125)">
+          <path d="M43 34h186v170H43z" fill="url(#ruling)"/>
+          <path d="M52 26h186v170H52z" fill="var(--paper)" stroke-width="2"/>
+          <path d="M52 47h186M74 47v149"/>
+          <path d="M62 36h3m5 0h3m5 0h3" stroke-width="4"/>
+          <path d="M87 67h44m6 0h66M98 84h98M98 101h22m8 0h83M98 118h65m8 0h42M98 135h54m8 0h20M98 152h81M87 169h32" stroke-width="3"/>
+          <path d="M99 118h35" stroke-width="10"/>
+        </g>
+        <path d="M205 166l56 56" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="174" cy="134" r="54" fill="var(--paper)" stroke-width="5"/>
+        <circle cx="174" cy="134" r="48"/>
+        <path d="M140 114l45-6m6-1 12-1m-59 51 62-8" stroke-width="4"/>
+        <path d="M133 132l57-7 2 13-57 7z" fill="url(#ruling)" stroke-width="2"/>
+      </svg>
+    </article>
+    <div class="moved">
+      <div class="legacy"><span id="study"></span><span id="method"></span><span id="results"></span><span id="resources"></span><a href="research.html#publication">Paper and study results</a></div>
+    </div>
+  </main>
+  <footer>
+    <span>Pengcheng Xu · Shanghai, China</span>
+    <nav aria-label="Footer">
+      <a href="mailto:pooytr1@gmail.com">Email</a>
+      <a href="https://github.com/Poytr1">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </footer>
+</body>
 </html>
