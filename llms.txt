@@ -1,0 +1,27 @@
+# Pengcheng Xu
+
+> Pengcheng Xu is a software engineer at Speak and an independent researcher studying how coding agents find information, learn from experience, and collaborate reliably.
+
+## Profile
+
+- [Home](https://pengchengxu.com/): Selected work and contact links.
+- [About](https://pengchengxu.com/about.html): Engineering background, education, and interests.
+- [GitHub](https://github.com/Poytr1): Pengcheng Xu’s public profile.
+
+## Research
+
+- [LSP vs. grep](https://pengchengxu.com/research.html): Compare 264 runs across file localization and caller search. Includes methods, results, and open questions.
+- [Does a Language Server Save Tokens for Coding Agents? A Measurement Methodology and Preliminary Study](https://arxiv.org/abs/2608.13568): Preprint by Pengcheng Xu.
+- [Study snapshot](https://github.com/agentconnect-md/agent-studies/tree/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study): Code and data for the comparisons.
+
+## Open source
+
+- [Projects](https://pengchengxu.com/projects.html): Project descriptions and upstream contributions.
+- [AgentConnect](https://github.com/agentconnect-md/agentconnect): Shared conversations for people and agents.
+- [AgentJIT](https://github.com/agent-jit/AgentJIT): Compiles recurring agent actions into shell scripts.
+- [Changelogue](https://github.com/agentconnect-md/changelogue): Generates release notes from Git revisions.
+
+## Writing
+
+- [Writing](https://pengchengxu.com/articles.html): Engineering essays and blog posts.
+- [Grep beats LSP? Why coding agents ignore your fancier tools](https://www.agentconnect.md/blog/grep-beat-lsp-harness/): Pengcheng Xu’s essay on the AgentConnect blog.

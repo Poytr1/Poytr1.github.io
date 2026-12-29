@@ -7,7 +7,7 @@ The site uses local assets, system fonts, CSS and optional JavaScript.
 
 - Run `npm run dev` to serve the source on http://127.0.0.1:4173.
 - Run `npm run build` followed by `npm test` to check the static output. No package installation is needed.
-- For Cloudflare Pages use `npm run build` and output directory `dist`. Check extension normalization and legacy links on the final host. Canonicals use the existing public GitHub Pages origin.
+- For Cloudflare Pages use `npm run build` and output directory `dist`. Check extension normalization and legacy links on the final host. Canonical and Open Graph URLs use https://pengchengxu.com/. Keep sitemap.xml and llms.txt in sync with public pages. GitHub Pages serves these files from the repository root and the build copies them to dist.
 - Serve only dist. The build includes the original assets and sketches and excludes development files.
 
 ## Content
