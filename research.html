@@ -34,7 +34,7 @@
     <section id="experiment" aria-labelledby="experiment-title">
       <div class="rule">
         <h2 id="experiment-title">LSP vs. grep</h2>
-        <small>Interactive study · 264 runs</small>
+        <small>264 runs · File localization and caller search</small>
       </div>
       <div class="lab" hidden>
         <div class="controls">
@@ -95,7 +95,7 @@
     </section>
     <section class="section findings" id="results">
       <h2>Findings from the preprint</h2>
-      <p>A more precise search can still cost more tokens. When a language server returns only a location, the agent may need another tool call to read the matching line. The preprint also examines what agents choose when both tools are available and how they handle edits across files.</p>
+      <p>On the same six issues in <code>requests</code>, switching from grep to LSP raised mean token use per successful run by 118% for Sonnet and 6% for Opus. For Haiku, it fell by 26%. When a language server returns only a location, the agent may need another tool call to read the matching line. The preprint also examines what agents choose when both tools are available and how they handle edits across files.</p>
       <dl class="stats">
             <div>
               <dt>+6% to +118%</dt>
