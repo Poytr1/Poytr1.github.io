@@ -27,8 +27,8 @@ for (const anchor of 'top main name map map-note about finding questions work ag
 assert.match(read('news.html'), /0; url=index.html/);
 console.log('Passed metadata, local links, assets, original content anchors and redirect checks.');
 
-const home = read('index.html');
-for (const [,aliases,page] of home.matchAll(/<div class="legacy">(.*?)<a href="(\w+\.html)#/g)) {
+const pagesWithAliases = read('index.html') + read('articles.html');
+for (const [,aliases,page] of pagesWithAliases.matchAll(/<div class="legacy">(.*?)<a href="(\w+\.html)#/g)) {
   for (const [,anchor] of aliases.matchAll(/id="([^"]+)"/g))
     assert(ids.get(page).has(anchor), 'Missing moved #' + anchor);
 }

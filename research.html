@@ -57,7 +57,7 @@
           <p class="quality"></p>
         </div>
       </div>
-      <p class="method">This pilot compares text search (grep) with the Language Server Protocol (LSP). For file localization, I count tokens only on successful runs. For caller searches, I include every run and report mean F1, which balances precision and recall. Higher F1 is better.</p>
+      <p class="method" id="method">The preprint describes five tool configurations. Here I compare two of them, text search (grep) and the Language Server Protocol (LSP). For file localization, I count tokens only on successful runs. For caller searches, I include every run and report mean F1, which balances precision and recall. Higher F1 is better.</p>
       <details class="dataset" open>
         <summary>All eight comparisons and raw data</summary>
         <p>Each tool ran three times per task. The localization set has six issues per model. Haiku missed one different issue with each tool. Caller searches cover five targets per repository, except hono with six. Token changes use unrounded means relative to grep. The samples are small and the results depend on the harness.</p>
@@ -83,15 +83,38 @@
       <img src="assets/study.svg" width="170" height="170" alt="">
       <div>
         <small>Publication · 2026 preprint</small>
-        <h2>Does a Language Server Save Tokens for Coding Agents?</h2>
+        <h2 id="study">Does a Language Server Save Tokens for Coding Agents?</h2>
         <p>A Measurement Methodology and Preliminary Study · Pengcheng Xu</p>
-        <div class="links">
-          <a href="articles.html">Research notes →</a>
+        <div class="links" id="resources">
           <a href="https://arxiv.org/abs/2608.13568">arXiv</a>
           <a href="https://arxiv.org/pdf/2608.13568">PDF</a>
-          <a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/tree/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study">Code &amp; data</a>
+          <a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study/tree/2ec96435445bff7a83ac590b31dca6fb4c342f00/lsp-vs-grep-token-study">Study snapshot</a>
+          <a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study">Code &amp; data</a>
         </div>
       </div>
+    </section>
+    <section class="section findings" id="results">
+      <h2>Findings from the preprint</h2>
+      <p>A more precise search can still cost more tokens. When a language server returns only a location, the agent may need another tool call to read the matching line. The preprint also examines what agents choose when both tools are available and how they handle edits across files.</p>
+      <dl class="stats">
+            <div>
+              <dt>+6% to +118%</dt>
+              <dd>extra tokens with LSP on Opus and Sonnet for file localization</dd>
+            </div>
+            <div>
+              <dt>0–6%</dt>
+              <dd>
+                how often models chose semantic tools over grep when localizing
+              </dd>
+            </div>
+            <div>
+              <dt>3 in 4</dt>
+              <dd>
+                multi-file renames the location-only LSP failed in the arXiv abstract’s edit test
+              </dd>
+            </div>
+          </dl>
+      <p class="links"><a href="articles.html#grep-beats-lsp">Read the engineering story →</a></p>
     </section>
     <section class="section" id="questions" aria-labelledby="questions-label">
         <h2 class="label" id="questions-label">Open questions</h2>

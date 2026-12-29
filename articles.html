@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Writing &amp; research — Pengcheng Xu</title>
-  <meta name="description" content="Read Pengcheng Xu’s preprint and article on LSP, grep and the token cost of code retrieval. Includes the paper, code and data.">
+  <title>Writing — Pengcheng Xu</title>
+  <meta name="description" content="Blog posts and engineering essays by Pengcheng Xu on building tools for coding agents.">
   <link rel="canonical" href="https://poytr1.github.io/articles.html">
-  <meta property="og:title" content="Writing &amp; research — Pengcheng Xu">
-  <meta property="og:description" content="Read Pengcheng Xu’s preprint and article on LSP, grep and the token cost of code retrieval. Includes the paper, code and data.">
+  <meta property="og:title" content="Writing — Pengcheng Xu">
+  <meta property="og:description" content="Blog posts and engineering essays by Pengcheng Xu on building tools for coding agents.">
   <meta property="og:url" content="https://poytr1.github.io/articles.html">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/initial.svg">
@@ -29,55 +29,40 @@
   <main id="main">
     <div class="page-title">
       <h1>Writing<em>.</em></h1>
-      <p>Research and field notes on coding agents, compilers and systems.</p>
+      <p>Blog posts and engineering essays on building tools for coding agents.</p>
     </div>
-    <div class="reading">
-      <nav aria-label="On this page">
-        <small>On this page</small>
-        <a href="#study">The study</a>
-        <a href="#method">Method</a>
-        <a href="#results">Findings</a>
-        <a href="#resources">Article &amp; resources</a>
-      </nav>
-      <article id="study">
-        <small>2026 · arXiv preprint</small>
-        <h2>Does a Language Server Save Tokens for Coding Agents?</h2>
-        <p class="subtitle">A Measurement Methodology and Preliminary Study</p>
-        <p class="author">Pengcheng Xu</p>
-        <p>A language server can tell an agent exactly where a symbol is defined. A text search can return dozens of unrelated matches. Does the extra precision save tokens by the time the agent finishes its task?</p>
-        <h3 id="method">Measuring the cost of success</h3>
-        <p>I compared the Language Server Protocol (LSP) with lexical search using grep. My metric, <em>tokens-to-success</em>, compares token use at equal task success. The study describes five tool configurations. The interactive comparison below focuses on grep alone and LSP alone across three Claude models.</p>
-        <p class="links"><a href="research.html#experiment">Compare LSP and grep across models →</a></p>
-        <h3 id="results">What I found</h3>
-        <dl class="stats">
-            <div>
-              <dt>+6% to +118%</dt>
-              <dd>extra tokens with LSP on Opus and Sonnet for file localization</dd>
-            </div>
-            <div>
-              <dt>0–6%</dt>
-              <dd>
-                how often models chose semantic tools over grep when localizing
-              </dd>
-            </div>
-            <div>
-              <dt>3 in 4</dt>
-              <dd>
-                multi-file renames the location-only LSP failed in the arXiv abstract’s edit test
-              </dd>
-            </div>
-          </dl>
-        <p>In this preliminary study, semantic retrieval usually didn’t save tokens. A practical next step is to choose a tool based on the task, the model’s capabilities and how many irrelevant matches a text search returns.</p>
-        <section id="resources">
-          <h3>Article &amp; resources</h3>
-          <p>On the AgentConnect blog, I explore the same experiment in <a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/"><em>Grep beats LSP? Why coding agents ignore your fancier tools</em></a>.</p>
-          <div class="links"><a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/">Article<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
-            <a href="https://arxiv.org/abs/2608.13568">arXiv:2608.13568<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
-            <a href="https://arxiv.org/pdf/2608.13568">PDF<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
-            <a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study">Code &amp; data<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div>
-        </section>
-        <p class="links"><a href="research.html#questions">More research questions →</a></p>
-      </article>
+    <article class="post" id="grep-beats-lsp">
+      <div>
+        <small><time datetime="2026-08-12">12 August 2026</time> · AgentConnect Blog · 9 min read</small>
+        <h2><a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/">Grep beats LSP? Why coding agents ignore your fancier tools</a></h2>
+        <p>I expected coding agents to prefer a language server. They kept reaching for grep. The clue was in what came back from each tool. Grep showed the matching line, while my language server told the agent where to look next.</p>
+        <div class="links">
+          <a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/">Read on AgentConnect<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
+        </div>
+      </div>
+      <svg class="search-art" viewBox="0 0 310 250" fill="none" stroke="currentColor" aria-hidden="true">
+        <defs>
+          <pattern id="ruling" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <path d="M0 0V5" stroke-width="1.6"/>
+          </pattern>
+        </defs>
+        <g transform="rotate(-7 155 125)">
+          <path d="M43 34h186v170H43z" fill="url(#ruling)"/>
+          <path d="M52 26h186v170H52z" fill="var(--paper)" stroke-width="2"/>
+          <path d="M52 47h186M74 47v149"/>
+          <path d="M62 36h3m5 0h3m5 0h3" stroke-width="4"/>
+          <path d="M87 67h44m6 0h66M98 84h98M98 101h22m8 0h83M98 118h65m8 0h42M98 135h54m8 0h20M98 152h81M87 169h32" stroke-width="3"/>
+          <path d="M99 118h35" stroke-width="10"/>
+        </g>
+        <path d="M205 166l56 56" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="174" cy="134" r="54" fill="var(--paper)" stroke-width="5"/>
+        <circle cx="174" cy="134" r="48"/>
+        <path d="M140 114l45-6m6-1 12-1m-59 51 62-8" stroke-width="4"/>
+        <path d="M133 132l57-7 2 13-57 7z" fill="url(#ruling)" stroke-width="2"/>
+      </svg>
+    </article>
+    <div class="moved">
+      <div class="legacy"><span id="study"></span><span id="method"></span><span id="results"></span><span id="resources"></span><a href="research.html#publication">Paper and study results →</a></div>
     </div>
   </main>
   <footer>

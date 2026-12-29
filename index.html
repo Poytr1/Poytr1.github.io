@@ -62,29 +62,12 @@
         <details id="finding" data-topic="Code intelligence">
           <summary><img class="shape" src="assets/study.svg" width="320" height="320" alt=""><span><strong id="finding-label">Does a language server save tokens?</strong>A study of how coding agents choose between LSP and grep.</span><small>Research · 2026</small></summary>
           <div class="expanded">
-            <p>Usually not. I studied how three Claude models retrieve code in Python and TypeScript repositories. At equal task success, the cost depended on the task, the model and the noise in the search results.</p>
-            <dl class="stats">
-            <div>
-              <dt>+6% to +118%</dt>
-              <dd>extra tokens with LSP on Opus and Sonnet for file localization</dd>
+            <p>For the same file search, LSP raised the token cost on Opus and Sonnet but lowered it on Haiku. Explore how the results change across models and tasks.</p>
+            <div class="links">
+              <a href="research.html#experiment">Compare results →</a>
+              <a href="research.html#publication">Paper &amp; data →</a>
+              <a href="articles.html#grep-beats-lsp">Blog post →</a>
             </div>
-            <div>
-              <dt>0–6%</dt>
-              <dd>
-                how often models chose semantic tools over grep when localizing
-              </dd>
-            </div>
-            <div>
-              <dt>3 in 4</dt>
-              <dd>
-                multi-file renames the location-only LSP failed in the arXiv abstract’s edit test
-              </dd>
-            </div>
-          </dl>
-            <div class="links"><a href="research.html#experiment">Compare results →</a><a href="articles.html">Read the study →</a><a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/">Article<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
-            <a href="https://arxiv.org/abs/2608.13568">arXiv:2608.13568<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
-            <a href="https://arxiv.org/pdf/2608.13568">PDF<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
-            <a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study">Code &amp; data<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div>
           </div>
         </details>
         <details id="agentjit" data-topic="Compilers">
