@@ -13,7 +13,7 @@ The site uses local assets, system fonts, CSS and optional JavaScript.
 ## Content
 
 - index.html contains the topic index, original section anchors, research questions and experience. Topic buttons match the data-topic labels on details elements.
-- projects.html links each project selector to a corresponding article ID. Keep the selector and article order in sync. Without JavaScript all five are readable.
+- projects.html links each project selector to a corresponding article ID. Keep the selector and article order in sync. Without JavaScript all project descriptions are readable.
 - articles.html presents the preprint, published article, findings and resource links.
 - The homepage pairs a single blue pencil portrait with a blue SVG print background. The source photo is not included.
 
