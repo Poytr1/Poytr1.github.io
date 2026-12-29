@@ -11,7 +11,6 @@
   <g mask="url(#paper)">
     <circle cx="191" cy="187" r="156" fill="#73e2ff"/>
     <circle cx="179" cy="197" r="155" fill="url(#dots)"/>
-    <circle cx="307" cy="82" r="37" fill="#ff5424"/>
     <path d="M110 304L350 181V291L258 332Z" fill="#2148ef"/>
   </g>
 </svg>

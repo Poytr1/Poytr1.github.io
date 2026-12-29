@@ -46,11 +46,8 @@ small {text-transform:uppercase;letter-spacing:.065em;font-size:12px}
 .hero .links {font-size:16px;margin-top:30px}
 figure {text-align:center;position:relative}
 .print {aspect-ratio:1;position:relative;mix-blend-mode:multiply}
-.print.pop {background:white url("assets/print.svg") center / contain no-repeat}
+.print {background:white url("assets/print.svg") center / contain no-repeat}
 .print img {width:100%;mix-blend-mode:multiply}
-figcaption {display:flex;gap:14px;align-items:center;justify-content:center;font:italic 16px var(--serif);margin-top:12px}
-figcaption button {border:1px solid var(--line);border-radius:50%;font-size:19px;line-height:1;padding:0;width:34px;height:34px}
-figcaption button:hover {background:var(--wash);border-color:currentColor}
 /* Index */
 .rule,.showcase,.reading {border-top:4px double}
 .rule {padding:18px 0;border-bottom:1px solid;flex-wrap:wrap}

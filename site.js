@@ -52,19 +52,3 @@ if (filters) {
   });
 }
 followFragment();
-
-const cycle = document.querySelector('figcaption button');
-if (cycle) {
-  const frame = document.querySelector('.print');
-  const titles = ['Pop print', 'Blue pencil', 'Pen and ink'];
-  let current = 0;
-  cycle.hidden = false;
-  cycle.addEventListener('click', () => {
-    current = (current + 1) % titles.length;
-    frame.classList.toggle('pop', current === 0);
-    frame.firstElementChild.hidden = current === 2;
-    frame.lastElementChild.hidden = current !== 2;
-    document.querySelector('figcaption span').textContent =
-      'Fig. ' + (current + 1) + ' \u00a0 ' + titles[current];
-  });
-}
