@@ -15,7 +15,7 @@ The site uses local assets, system fonts, CSS and optional JavaScript.
 - index.html contains the topic index, original section anchors, research questions and experience. Topic buttons match the data-topic labels on details elements.
 - projects.html links each project selector to a corresponding article ID. Keep the selector and article order in sync. Without JavaScript all five are readable.
 - articles.html presents the preprint, published article, findings and resource links.
-- The blue owl is an AI-assisted pop-art adaptation of sketches/owl.png. The figure also offers an original SVG knot and the archived engraving. site.js enhances navigation and selection. styles.css respects dark mode and reduced motion.
+- The portrait selector pairs the blue pencil sketch with a separate SVG print background, then offers plain pencil and pen-and-ink views. Only the illustrated portraits are included. site.js enhances navigation and selection. styles.css respects dark mode and reduced motion.
 
 ## Sources for the facts on the site
 
