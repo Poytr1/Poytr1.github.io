@@ -12,7 +12,7 @@ The site uses local assets, system fonts, CSS and optional JavaScript.
 
 ## Content
 
-- index.html contains the topic index, selected projects and links for moved sections. Topic buttons match the data-topic labels on details elements.
+- index.html contains the topic index, selected projects and links for moved sections. Topic menu options match the data-topic labels on details elements.
 - projects.html links each project selector to a corresponding article ID. Keep the selector and article order in sync. Without JavaScript all project descriptions are readable.
 - articles.html lists signed blog posts and engineering essays. Research holds the paper, findings, interactive comparison and data. Old study fragments on articles.html forward to research.html.
 - The homepage pairs a single blue pencil portrait with a blue SVG print background. The source photo is not included.

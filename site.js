@@ -4,16 +4,17 @@ const entries = [...document.querySelectorAll('[data-topic]')];
 const projects = [...document.querySelectorAll('.panels article')];
 const choices = [...document.querySelectorAll('.showcase nav a')];
 
-function filterBy(button) {
-  for (const item of filters.children) item.setAttribute('aria-pressed', item === button);
+function filterBy(topic) {
+  filters.value = topic;
   for (const entry of entries) {
-    entry.hidden = button !== filters.firstElementChild && entry.dataset.topic !== button.textContent;
+    entry.hidden = Boolean(topic) && entry.dataset.topic !== topic;
   }
 }
 
 if (filters) {
   filters.hidden = false;
-  for (const button of filters.children) button.onclick = () => filterBy(button);
+  filters.addEventListener('change', () => filterBy(filters.value));
+  filterBy(filters.value);
 }
 
 function displayProject(selected) {
@@ -34,7 +35,7 @@ function followFragment() {
   }
   const entry = target?.closest('details');
   if (entry) {
-    if (entry.hidden) filterBy(filters.firstElementChild);
+    if (entry.hidden) filterBy('');
     entry.open = true;
     entry.scrollIntoView({block: 'start'});
   }

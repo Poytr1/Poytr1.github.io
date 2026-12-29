@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
 </head>
-<body id="top">
+<body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <a class="brand" href="index.html" aria-label="Pengcheng Xu, home"><img src="assets/signature.svg" width="82" height="52" alt="PC"></a>
@@ -29,10 +29,13 @@
   <main id="main">
     <section class="hero" aria-labelledby="name">
       <div>
-        <h1 id="name">I’m Pengcheng, an engineer and <em>independent researcher.</em></h1>
-        <p>I build infrastructure for language learners at <a href="https://www.speak.com/">Speak</a>.
-        I also study how coding agents find their way through software and build tools to help them work together.</p>
-        <div class="links"><a href="mailto:pooytr1@gmail.com">Get in touch<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a><a href="https://github.com/Poytr1">GitHub<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div>
+        <h1 id="name">I’m Pengcheng Xu, an engineer and <em>independent researcher.</em></h1>
+        <p>I build infrastructure at <a href="https://www.speak.com/">Speak</a> for people learning a language.
+          I also study how coding agents navigate code and build tools to help them work together.</p>
+        <nav class="contact" aria-label="Contact">
+          <a href="mailto:pooytr1@gmail.com">Email</a>
+          <a href="https://github.com/Poytr1">GitHub</a>
+        </nav>
       </div>
       <figure>
         <div class="print">
@@ -41,26 +44,26 @@
       </figure>
     </section>
     <section id="work" aria-labelledby="work-label">
-      <div class="rule" id="map">
+      <div class="work-head" id="map">
         <h2 id="work-label">Selected work</h2>
-        <div id="map-note" role="group" aria-label="Filter by topic" hidden>
-          <button aria-pressed="true">All</button>
-          <button aria-pressed="false">Agent systems</button>
-          <button aria-pressed="false">Code intelligence</button>
-          <button aria-pressed="false">Compilers</button>
-          <button aria-pressed="false">Developer tools</button>
-        </div>
+        <select id="map-note" aria-label="Filter work by topic" hidden>
+          <option value="">All topics</option>
+          <option>Agent systems</option>
+          <option>Code intelligence</option>
+          <option>Compilers</option>
+          <option>Developer tools</option>
+        </select>
       </div>
       <div class="entries">
         <details id="agentconnect" data-topic="Agent systems">
-          <summary><img class="shape" src="assets/connect.svg" width="320" height="320" alt=""><span><strong>AgentConnect</strong>A shared workspace for people and AI agents.</span><small>Agent systems</small></summary>
+          <summary><img class="shape" src="assets/connect.svg" width="320" height="320" alt=""><span><strong>AgentConnect</strong>A shared workspace for people and AI agents.</span></summary>
           <div class="expanded">
             <p>AgentConnect lets people and multiple agents share context across Slack, GitHub, Discord, Telegram and other tools. Teams control permissions and can run agents on their own infrastructure.</p>
             <div class="links"><a href="projects.html#agentconnect">Explore project →</a><a href="https://github.com/agentconnect-md/agentconnect">GitHub<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a> <a href="https://agentconnect.md">Website<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div>
           </div>
         </details>
         <details id="finding" data-topic="Code intelligence">
-          <summary><img class="shape" src="assets/study.svg" width="320" height="320" alt=""><span><strong id="finding-label">Does a language server save tokens?</strong>A study of how coding agents choose between LSP and grep.</span><small>Research · 2026</small></summary>
+          <summary><img class="shape" src="assets/study.svg" width="320" height="320" alt=""><span><strong id="finding-label">Does a language server save tokens?</strong>A study of how coding agents choose between LSP and grep.</span></summary>
           <div class="expanded">
             <p>For the same file search, LSP raised the token cost on Opus and Sonnet but lowered it on Haiku. Explore how the results change across models and tasks.</p>
             <div class="links">
@@ -71,21 +74,20 @@
           </div>
         </details>
         <details id="agentjit" data-topic="Compilers">
-          <summary><img class="shape" src="assets/jit.svg" width="320" height="320" alt=""><span><strong>AgentJIT</strong>Turning repeated agent actions into shell scripts.</span><small>Compilers</small></summary>
+          <summary><img class="shape" src="assets/jit.svg" width="320" height="320" alt=""><span><strong>AgentJIT</strong>Turning repeated agent actions into shell scripts.</span></summary>
           <div class="expanded">
             <p>AgentJIT is a just-in-time compiler that runs in the background. It analyzes agent execution traces and turns recurring sequences of decisions into deterministic shell scripts that run without spending model tokens.</p>
             <div class="links"><a href="projects.html#agentjit">Explore project →</a><a href="https://github.com/agent-jit/AgentJIT">GitHub<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div>
           </div>
         </details>
         <details id="changelogue" data-topic="Developer tools">
-          <summary><img class="shape" src="assets/log.svg" width="320" height="320" alt=""><span><strong>Changelogue</strong>Release notes generated from changes in a Git repository.</span><small>Developer tools</small></summary>
+          <summary><img class="shape" src="assets/log.svg" width="320" height="320" alt=""><span><strong>Changelogue</strong>Release notes generated from changes in a Git repository.</span></summary>
           <div class="expanded">
             <p>Changelogue compares Git revisions and uses agents to turn the changes into readable release notes. The framework connects the details in a repository’s history to the summary a reader needs.</p>
             <div class="links"><a href="projects.html#changelogue">Explore project →</a><a href="https://github.com/agentconnect-md/changelogue">GitHub<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div>
           </div>
         </details>
       </div>
-      <div class="links more"><a href="projects.html">All projects →</a><a href="research.html#experiment">Explore LSP vs. grep →</a><a href="articles.html">Writing →</a></div>
     </section>
     <div class="moved">
       <div class="legacy"><span id="questions"></span><span id="questions-label"></span><a href="research.html#questions">Open questions →</a></div>
