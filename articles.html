@@ -21,8 +21,9 @@
     <nav aria-label="Main">
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
+        <a href="research.html">Research</a>
         <a href="articles.html" aria-current="page">Writing</a>
-        <a href="index.html#about">About</a>
+        <a href="about.html">About</a>
     </nav>
   </header>
   <main id="main">
@@ -45,12 +46,13 @@
         <p class="author">Pengcheng Xu</p>
         <p>A language server can tell an agent exactly where a symbol is defined. A text search can return dozens of unrelated matches. Does the extra precision save tokens by the time the agent finishes its task?</p>
         <h3 id="method">Measuring the cost of success</h3>
-        <p>I compared the Language Server Protocol (LSP) with lexical search using grep. My metric, <em>tokens-to-success</em>, compares token use at equal task success. I tested five tool configurations across three Claude models on Python and TypeScript repositories.</p>
+        <p>I compared the Language Server Protocol (LSP) with lexical search using grep. My metric, <em>tokens-to-success</em>, compares token use at equal task success. The study describes five tool configurations. The interactive comparison below focuses on grep alone and LSP alone across three Claude models.</p>
+        <p class="links"><a href="research.html#experiment">Compare LSP and grep across models →</a></p>
         <h3 id="results">What I found</h3>
         <dl class="stats">
             <div>
               <dt>+6% to +118%</dt>
-              <dd>token cost added by the LSP on symbol-named localization</dd>
+              <dd>extra tokens with LSP on Opus and Sonnet for file localization</dd>
             </div>
             <div>
               <dt>0–6%</dt>
@@ -61,8 +63,7 @@
             <div>
               <dt>3 in 4</dt>
               <dd>
-                multi-file renames a location-only LSP failed; grep solved them
-                all
+                multi-file renames the location-only LSP failed in the arXiv abstract’s edit test
               </dd>
             </div>
           </dl>
@@ -75,7 +76,7 @@
             <a href="https://arxiv.org/pdf/2608.13568">PDF<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
             <a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study">Code &amp; data<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div>
         </section>
-        <p class="links"><a href="index.html#questions">More research questions →</a></p>
+        <p class="links"><a href="research.html#questions">More research questions →</a></p>
       </article>
     </div>
   </main>

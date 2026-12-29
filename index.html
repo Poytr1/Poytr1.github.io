@@ -21,8 +21,9 @@
     <nav aria-label="Main">
         <a href="index.html" aria-current="page">Home</a>
         <a href="projects.html">Projects</a>
+        <a href="research.html">Research</a>
         <a href="articles.html">Writing</a>
-        <a href="index.html#about">About</a>
+        <a href="about.html">About</a>
     </nav>
   </header>
   <main id="main">
@@ -61,11 +62,11 @@
         <details id="finding" data-topic="Code intelligence">
           <summary><img class="shape" src="assets/study.svg" width="320" height="320" alt=""><span><strong id="finding-label">Does a language server save tokens?</strong>A study of how coding agents choose between LSP and grep.</span><small>Research · 2026</small></summary>
           <div class="expanded">
-            <p>Usually not. I compared five tool configurations on Python and TypeScript repositories across three Claude models. At equal task success, the cost depended on the task, the model and the noise in the search results.</p>
+            <p>Usually not. I studied how three Claude models retrieve code in Python and TypeScript repositories. At equal task success, the cost depended on the task, the model and the noise in the search results.</p>
             <dl class="stats">
             <div>
               <dt>+6% to +118%</dt>
-              <dd>token cost added by the LSP on symbol-named localization</dd>
+              <dd>extra tokens with LSP on Opus and Sonnet for file localization</dd>
             </div>
             <div>
               <dt>0–6%</dt>
@@ -76,12 +77,11 @@
             <div>
               <dt>3 in 4</dt>
               <dd>
-                multi-file renames a location-only LSP failed; grep solved them
-                all
+                multi-file renames the location-only LSP failed in the arXiv abstract’s edit test
               </dd>
             </div>
           </dl>
-            <div class="links"><a href="articles.html">Read the study →</a><a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/">Article<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
+            <div class="links"><a href="research.html#experiment">Compare results →</a><a href="articles.html">Read the study →</a><a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/">Article<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
             <a href="https://arxiv.org/abs/2608.13568">arXiv:2608.13568<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
             <a href="https://arxiv.org/pdf/2608.13568">PDF<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
             <a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study">Code &amp; data<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div>
@@ -102,144 +102,12 @@
           </div>
         </details>
       </div>
-      <div class="links more"><a href="projects.html">All projects →</a><a href="articles.html">Writing &amp; research →</a></div>
+      <div class="links more"><a href="projects.html">All projects →</a><a href="research.html#experiment">Explore LSP vs. grep →</a><a href="articles.html">Writing →</a></div>
     </section>
-    <section class="section" id="questions" aria-labelledby="questions-label">
-        <h2 class="label" id="questions-label">Questions I’m chasing</h2>
-        <ul class="questions">
-          <li>
-            <span class="meta">Agent systems &amp; orchestration</span>
-            How should a team and many agents share one conversation?
-            <a href="#agentconnect">AgentConnect</a>
-          </li>
-          <li>
-            <span class="meta">Inference cost &amp; latency</span>
-            Can an agent’s execution traces be compiled into zero-token
-            scripts?
-            <a href="#agentjit">AgentJIT</a>
-          </li>
-          <li>
-            <span class="meta">Program intelligence</span>
-            When does semantic code intelligence actually pay for itself?
-            <a href="#finding">The LSP study</a>
-          </li>
-          <li>
-            <span class="meta">Compilers, IR/DAG &amp; codegen</span>
-            What is the right intermediate representation for a streaming
-            pipeline?
-            <a href="#eventstreams">Eventstreams V3</a>
-          </li>
-          <li>
-            <span class="meta">Developer tooling</span>
-            Can release notes be derived from repository deltas instead of
-            written by hand?
-            <a href="#changelogue">Changelogue</a>
-          </li>
-          <li>
-            <span class="meta">Runtime sandboxing</span>
-            How do you isolate untrusted, multi-tenant workloads without paying
-            for it in latency?
-          </li>
-        </ul>
-      </section>
-    <section class="section" id="about" aria-labelledby="about-label">
-        <h2 class="label" id="about-label">About</h2>
-        <p class="bio">
-          Since July 2026 I’ve been an engineer at
-          <a class="company" href="https://www.speak.com/"
-            >Speak<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a
-          >, the AI language-learning app, working mainly on infrastructure and
-          agentic consumer products for learners. I’m also building
-          <a
-            class="company"
-            href="https://github.com/agentconnect-md/agentconnect"
-            >AgentConnect<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a
-          >, an open-source platform where teams and multiple AI agents work
-          together in shared conversations.
-        </p>
-        <p class="bio">
-          Before that I was at
-          <span class="company">Microsoft</span>
-          from 2020 to 2026, most recently as acting Tech Lead on Fabric
-          Eventstreams, where we moved the real-time streaming engine onto a
-          unified compilation pipeline. Earlier, at
-          <span class="company">Elastic</span>, I
-          built code intelligence on language servers. I studied computer
-          science at
-          <span class="company">USTC</span>.
-        </p>
-      </section>
-    <section class="section" id="systems" aria-labelledby="systems-label">
-        <h2 class="label" id="systems-label"><span id="sentio">Systems work</span></h2>
-        <ul class="rows">
-          <li id="eventstreams">
-            <span class="meta">2023–2026 · Microsoft Fabric</span>
-            <div>
-              <h3>Eventstreams V3 Topology Re-architecture</h3>
-              <p>
-                As acting Tech Lead, re-architected the core real-time streaming
-                engine onto a unified backend compilation pipeline and a
-                high-performance IR/DAG framework. Serves Fabric customers
-                globally; Microsoft
-                <a
-                  href="https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/configure-settings"
-                  >documents</a
-                >
-                a single eventstream at up to 200 MB/s.
-              </p>
-            </div>
-            <span class="tag">compilers</span>
-          </li>
-          <li id="nl-pipeline">
-            <span class="meta">Oct 2024 · hackathon, 2nd place</span>
-            <div>
-              <h3>NL → Streaming-Pipeline Agent</h3>
-              <p>
-                An LLM agent that compiles natural-language business constraints
-                directly into deployable Fabric Eventstreams pipelines. Built
-                at a Microsoft org hackathon.
-              </p>
-            </div>
-            <span class="tag">synthesis</span>
-          </li>
-        </ul>
-      </section>
-    <section class="section" id="background" aria-labelledby="background-label">
-        <h2 class="label" id="background-label">Background</h2>
-        <ul class="timeline">
-          <li id="speak">
-            <span class="meta">2026 →</span>
-            <b>Speak</b>
-            <span>Engineering · infrastructure and agentic consumer products for learners</span>
-          </li>
-          <li>
-            <span class="meta">2020 – 2026</span>
-            <b>Microsoft</b>
-            <span>Technical Lead / Senior Software Engineer · Beijing → Shanghai</span>
-          </li>
-          <li id="elastic">
-            <span class="meta">2018 – 2020</span>
-            <b>Elastic</b>
-            <span>Software Engineer, Codesearch (via the Insight.io acquisition) · Beijing</span>
-          </li>
-          <li>
-            <span class="meta">2017 – 2018</span>
-            <b>YITU Technology</b>
-            <span>Software Engineer Intern, Infrastructure · Shanghai</span>
-          </li>
-          <li>
-            <span class="meta">2014 – 2018</span>
-            <b>USTC</b>
-            <span>B.Sc. Computer Science &amp; Technology, University of Science and Technology of China</span>
-          </li>
-        </ul>
-        <p class="links">
-          <span class="label">Upstream open source</span>
-          <a href="https://github.com/microsoft/Trill">microsoft/Trill</a>
-          <a href="https://github.com/tikv/tikv">tikv/tikv</a>
-          <a href="https://github.com/elastic/kibana">elastic/kibana</a>
-        </p>
-      </section>
+    <div class="moved">
+      <div class="legacy"><span id="questions"></span><span id="questions-label"></span><a href="research.html#questions">Open questions →</a></div>
+      <div class="legacy"><span id="about"></span><span id="about-label"></span><span id="systems"></span><span id="systems-label"></span><span id="sentio"></span><span id="eventstreams"></span><span id="nl-pipeline"></span><span id="background"></span><span id="background-label"></span><span id="speak"></span><span id="elastic"></span><a href="about.html#about">About &amp; experience →</a></div>
+    </div>
   </main>
   <footer>
     <span>Pengcheng Xu · Shanghai, China</span>

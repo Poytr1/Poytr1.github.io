@@ -1,6 +1,6 @@
 import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const pages = ['index.html','projects.html','articles.html','news.html'];
+const pages = ['index.html','projects.html','research.html','about.html','articles.html','news.html'];
 const ids = new Map();
 const read = path => readFileSync('dist/' + path, 'utf8');
 for (const file of pages) {
@@ -26,3 +26,13 @@ for (const anchor of 'top main name map map-note about finding questions work ag
 }
 assert.match(read('news.html'), /0; url=index.html/);
 console.log('Passed metadata, local links, assets, original content anchors and redirect checks.');
+
+const home = read('index.html');
+for (const [,aliases,page] of home.matchAll(/<div class="legacy">(.*?)<a href="(\w+\.html)#/g)) {
+  for (const [,anchor] of aliases.matchAll(/id="([^"]+)"/g))
+    assert(ids.get(page).has(anchor), 'Missing moved #' + anchor);
+}
+const runs = [...read('research.html').matchAll(/<tr data-n="(\d+)">/g)];
+assert.equal(runs.length,8);
+assert.equal(runs.reduce((sum,m)=>sum+Number(m[1])*2,0),264);
+console.log('Passed moved anchors and study sample checks.');
