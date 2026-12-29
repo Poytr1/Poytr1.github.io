@@ -1,104 +1,91 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Writing — Pengcheng Xu</title>
-    <meta
-      name="description"
-      content="Research and writing by Pengcheng Xu on agents, compilers, and systems."
-    />
-    <meta name="theme-color" content="#f4efe3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-
-    <header class="site-header" id="top">
-      <div class="wrap">
-        <a class="mark" href="index.html" aria-label="Pengcheng Xu, home"
-          >PX<span>.</span></a
-        >
-        <nav class="site-nav" aria-label="Primary">
-          <a href="index.html">Home</a>
-          <a href="projects.html">Projects</a>
-          <a href="articles.html" aria-current="page">Writing</a>
-        </nav>
-        <a class="contact" href="mailto:pooytr1@gmail.com"
-          >Let’s talk <span aria-hidden="true">↗</span></a
-        >
-      </div>
-    </header>
-
-    <main id="main" class="wrap">
-      <header class="page-head">
-        <h1>Writing<em>.</em></h1>
-        <p>Research and writing on agents, compilers, and systems.</p>
-      </header>
-
-      <section class="section" aria-label="Articles and research">
-        <ul class="rows">
-          <li>
-            <span class="meta">2026 · Article &amp; arXiv preprint</span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing &amp; research — Pengcheng Xu</title>
+  <meta name="description" content="Read Pengcheng Xu’s preprint and article on LSP, grep and the token cost of code retrieval. Includes the paper, code and data.">
+  <link rel="canonical" href="https://poytr1.github.io/articles.html">
+  <meta property="og:title" content="Writing &amp; research — Pengcheng Xu">
+  <meta property="og:description" content="Read Pengcheng Xu’s preprint and article on LSP, grep and the token cost of code retrieval. Includes the paper, code and data.">
+  <meta property="og:url" content="https://poytr1.github.io/articles.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/star.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" stroke="#184ce0" stroke-width="5" aria-hidden="true"><path d="M18 0v36M0 18h36M5 5l26 26M5 31 31 5"/></svg>Pengcheng Xu</a>
+    <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="articles.html" aria-current="page">Writing</a>
+        <a href="index.html#about">About</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="page-title">
+      <h1>Writing<em>.</em></h1>
+      <p>Research and field notes on coding agents, compilers and systems.</p>
+    </div>
+    <div class="reading">
+      <nav aria-label="On this page">
+        <small>On this page</small>
+        <a href="#study">The study</a>
+        <a href="#method">Method</a>
+        <a href="#results">Findings</a>
+        <a href="#resources">Article &amp; resources</a>
+      </nav>
+      <article id="study">
+        <small>2026 · arXiv preprint</small>
+        <h2>Does a Language Server Save Tokens for Coding Agents?</h2>
+        <p class="subtitle">A Measurement Methodology and Preliminary Study</p>
+        <p class="author">Pengcheng Xu</p>
+        <p>A language server can tell an agent exactly where a symbol is defined. A text search can return dozens of unrelated matches. Does the extra precision save tokens by the time the agent finishes its task?</p>
+        <h3 id="method">Measuring the cost of success</h3>
+        <p>I compared the Language Server Protocol (LSP) with lexical search using grep. My metric, <em>tokens-to-success</em>, compares token use at equal task success. I tested five tool configurations across three Claude models on Python and TypeScript repositories.</p>
+        <h3 id="results">What I found</h3>
+        <dl class="stats">
             <div>
-              <h3>
-                <a href="https://arxiv.org/abs/2608.13568"
-                  >Does a Language Server Save Tokens for Coding Agents? A
-                  Measurement Methodology and Preliminary Study</a
-                >
-              </h3>
-              <p class="role">Pengcheng Xu</p>
-              <p>
-                Does semantic code retrieval actually reduce an agent’s token
-                budget? This preliminary study compares LSP with lexical search
-                using tokens-to-success at equal task success. The findings
-                suggest that LSP does not consistently save tokens: its value
-                depends on the task, model capability, and lexical noise.
-              </p>
-              <p>
-                The same study is discussed on the AgentConnect blog in
-                <a
-                  href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/"
-                  ><em
-                    >Grep beats LSP? Why coding agents ignore your fancier
-                    tools</em
-                  ></a
-                >.
-              </p>
-              <p class="links">
-                <a
-                  href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/"
-                  >Read the article ↗</a
-                >
-                <a href="https://arxiv.org/abs/2608.13568">Read on arXiv ↗</a>
-                <a href="https://arxiv.org/pdf/2608.13568">PDF ↗</a>
-                <a
-                  href="https://github.com/agentconnect-md/lsp-vs-grep-token-study"
-                  >Code &amp; data ↗</a
-                >
-              </p>
+              <dt>+6% to +118%</dt>
+              <dd>token cost added by the LSP on symbol-named localization</dd>
             </div>
-            <span class="tag">research</span>
-          </li>
-        </ul>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <span>Pengcheng Xu · Engineer &amp; researcher · Shanghai, China</span>
-        <nav aria-label="Footer">
-          <a href="mailto:pooytr1@gmail.com">Email</a>
-          <a href="https://github.com/Poytr1">GitHub</a>
-          <a href="#top">Back to top ↑</a>
-        </nav>
-      </div>
-    </footer>
-  </body>
+            <div>
+              <dt>0–6%</dt>
+              <dd>
+                how often models chose semantic tools over grep when localizing
+              </dd>
+            </div>
+            <div>
+              <dt>3 in 4</dt>
+              <dd>
+                multi-file renames a location-only LSP failed; grep solved them
+                all
+              </dd>
+            </div>
+          </dl>
+        <p>In this preliminary study, semantic retrieval usually didn’t save tokens. A practical next step is to choose a tool based on the task, the model’s capabilities and how many irrelevant matches a text search returns.</p>
+        <section id="resources">
+          <h3>Article &amp; resources</h3>
+          <p>On the AgentConnect blog, I explore the same experiment in <a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/"><em>Grep beats LSP? Why coding agents ignore your fancier tools</em></a>.</p>
+          <div class="links"><a href="https://www.agentconnect.md/blog/grep-beat-lsp-harness/">Article<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
+            <a href="https://arxiv.org/abs/2608.13568">arXiv:2608.13568<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
+            <a href="https://arxiv.org/pdf/2608.13568">PDF<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
+            <a href="https://github.com/agentconnect-md/lsp-vs-grep-token-study">Code &amp; data<svg class="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div>
+        </section>
+        <p class="links"><a href="index.html#questions">More research questions →</a></p>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <span>Pengcheng Xu · Shanghai, China</span>
+    <nav aria-label="Footer">
+      <a href="mailto:pooytr1@gmail.com">Email</a>
+      <a href="https://github.com/Poytr1">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </footer>
+</body>
 </html>

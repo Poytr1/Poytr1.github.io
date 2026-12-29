@@ -12,5 +12,6 @@ for (const file of [
   await copyFile(file, `dist/${file}`);
 }
 await cp("assets", "dist/assets", { recursive: true });
+await cp("sketches", "dist/sketches", { recursive: true });
 await copyFile(".nojekyll", "dist/.nojekyll");
 console.log("Built all four portfolio pages in dist/.");
