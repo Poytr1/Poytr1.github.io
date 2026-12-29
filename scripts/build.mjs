@@ -10,6 +10,9 @@ for (const file of [
   "articles.html",
   "styles.css",
   "site.js",
+  "robots.txt",
+  "sitemap.xml",
+  "llms.txt",
 ]) {
   await copyFile(file, `dist/${file}`);
 }
